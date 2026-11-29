@@ -1,13 +1,4 @@
-/* ============================================
-   ALEX RIVERA — PORTFOLIO JAVASCRIPT
-   Vanilla JS | No external libraries (Bootstrap excepted)
-   ============================================ */
-
 'use strict';
-
-// ============================================
-// UTILITY HELPERS
-// ============================================
 
 /**
  * Query a single DOM element.
@@ -333,26 +324,62 @@ function initContactForm() {
     const btn      = form.querySelector('.btn-send');
     const origHTML = btn.innerHTML;
 
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> A preparar envio...';
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> A enviar...';
     btn.disabled  = true;
 
-    const mailSubject = encodeURIComponent(subject || `Contacto via Portfólio — ${name}`);
-    const mailBody    = encodeURIComponent(
-      `Nome: ${name}\nEmail: ${email}\n\nMensagem:\n${message}`
-    );
-    const mailtoUrl   = `mailto:williammateta.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-
-    setTimeout(() => {
-      window.location.href = mailtoUrl;
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Cliente de E-mail Aberto!';
-      showToast('A abrir o seu cliente de e-mail para concluir o envio.');
-      form.reset();
-
+    const resetButton = () => {
       setTimeout(() => {
         btn.innerHTML = origHTML;
         btn.disabled  = false;
       }, 3000);
-    }, 500);
+    };
+
+    const fallbackMailto = () => {
+      const mailSubject = encodeURIComponent(subject || `Contacto via Portfólio — ${name}`);
+      const mailBody    = encodeURIComponent(
+        `Nome: ${name}\nEmail: ${email}\n\nMensagem:\n${message}`
+      );
+      window.location.href = `mailto:williammateta.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Cliente de E-mail Aberto!';
+      showToast('A abrir o seu cliente de e-mail para concluir o envio.');
+      form.reset();
+      resetButton();
+    };
+
+    if (!window.location.protocol.startsWith('http')) {
+      fallbackMailto();
+      return;
+    }
+
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, subject, message }),
+    })
+      .then(async (res) => {
+        if (res.status === 404 || res.status === 405) {
+          fallbackMailto();
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Erro ao enviar mensagem.');
+        }
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Mensagem Enviada!';
+        showToast(data.message || 'Mensagem enviada com sucesso!');
+        form.reset();
+        resetButton();
+      })
+      .catch((err) => {
+        // Se o servidor.js não estiver a correr (ex.: alojamento estático), usa mailto como alternativa
+        if (err instanceof TypeError || err.message === 'Failed to fetch') {
+          fallbackMailto();
+          return;
+        }
+        showToast(err.message || 'Não foi possível enviar a mensagem.', 'error');
+        btn.innerHTML = origHTML;
+        btn.disabled  = false;
+      });
   });
 }
 

@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-william-mateta",
+  "version": "1.0.0",
+  "description": "Portfólio pessoal de William André Mushi Mateta",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="House Edu — Plataforma de Streaming Educacional. Projeto desenvolvido por William Mateta." />
+  <meta name="description" content="Djumbai — Plataforma Cívica Digital de Angola. Projeto desenvolvido por William Mateta." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="House Edu · Streaming Educacional — William Mateta" />
-  <meta property="og:description" content="Plataforma de streaming educacional focada no acesso a conteúdos pedagógicos." />
-  <meta property="og:image" content="assets/img/house-edu-preview.png" />
-  <title>House Edu · Streaming Educacional — William Mateta</title>
+  <meta property="og:title" content="Djumbai · Plataforma Cívica Digital — William Mateta" />
+  <meta property="og:description" content="Plataforma onde moradores angolanos registam problemas comunitários e acompanham a resolução em tempo real." />
+  <meta property="og:image" content="assets/img/djumbai-preview.png" />
+  <title>Djumbai · Plataforma Cívica Digital — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e17'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%2306d6a0' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
 
   <style>
@@ -32,7 +32,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 70% 50%, rgba(59,130,246,0.1) 0%, transparent 60%),
+      background: radial-gradient(ellipse at 70% 50%, rgba(251,146,60,0.1) 0%, transparent 60%),
                   radial-gradient(ellipse at 20% 80%, rgba(6,214,160,0.05) 0%, transparent 50%);
     }
     .back-link {
@@ -46,16 +46,17 @@
       transition: color var(--transition-fast);
     }
     .back-link:hover { color: var(--accent-primary); }
-
+    /*
     .project-hero-category {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: #fb923c;
       letter-spacing: 3px;
       text-transform: uppercase;
       display: block;
       margin-bottom: 1rem;
     }
+    */
     .project-hero-title {
       font-size: clamp(2.5rem, 6vw, 4rem);
       font-weight: 800;
@@ -83,19 +84,19 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent-primary);
-      color: var(--bg-primary);
+      background: #fb923c;
+      color: #0a0e17;
       font-weight: 700;
       font-size: 0.95rem;
       padding: 13px 26px;
       border-radius: var(--radius-sm);
-      border: 2px solid var(--accent-primary);
+      border: 2px solid #fb923c;
       transition: all var(--transition-med);
     }
     .btn-github:hover {
       background: transparent;
-      color: var(--accent-primary);
-      box-shadow: 0 0 25px rgba(6,214,160,0.3);
+      color: #fb923c;
+      box-shadow: 0 0 25px rgba(251,146,60,0.3);
       transform: translateY(-2px);
     }
     .btn-back-port {
@@ -112,8 +113,8 @@
       transition: all var(--transition-med);
     }
     .btn-back-port:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+      border-color: #fb923c;
+      color: #fb923c;
       transform: translateY(-2px);
     }
     .project-screenshot-wrap {
@@ -121,7 +122,7 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid var(--border-color);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(59,130,246,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(251,146,60,0.1);
     }
     .project-screenshot-wrap img {
       width: 100%;
@@ -132,7 +133,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      border: 1px solid rgba(59,130,246,0.2);
+      border: 1px solid rgba(251,146,60,0.2);
       border-radius: var(--radius-lg);
       pointer-events: none;
       z-index: 1;
@@ -148,7 +149,7 @@
     .detail-label {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: #3b82f6;
+      color: #fb923c;
       letter-spacing: 3px;
       text-transform: uppercase;
       display: block;
@@ -179,10 +180,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(59,130,246,0.1);
-      border: 1px solid rgba(59,130,246,0.2);
+      background: rgba(251,146,60,0.1);
+      border: 1px solid rgba(251,146,60,0.25);
       border-radius: var(--radius-sm);
-      color: #3b82f6;
+      color: #fb923c;
       font-size: 1rem;
     }
     .feature-text h4 {
@@ -213,8 +214,8 @@
     .tech-pill.css    { color: #264de4; border-color: rgba(38,77,228,0.3);  background: rgba(38,77,228,0.07); }
     .tech-pill.js     { color: #f7df1e; border-color: rgba(247,223,30,0.3); background: rgba(247,223,30,0.07); }
     .tech-pill.php    { color: #777bb4; border-color: rgba(119,123,180,0.3); background: rgba(119,123,180,0.07); }
-    .tech-pill.node   { color: #339933; border-color: rgba(51,153,51,0.3);  background: rgba(51,153,51,0.07); }
-    .tech-pill.git    { color: #f05032; border-color: rgba(240,80,50,0.3); background: rgba(240,80,50,0.07); }
+    .tech-pill.mysql  { color: #00758f; border-color: rgba(0,117,143,0.3);  background: rgba(0,117,143,0.07); }
+    .tech-pill.git    { color: #f05032; border-color: rgba(240,80,50,0.3);  background: rgba(240,80,50,0.07); }
     .meta-box {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -236,11 +237,37 @@
       color: var(--text-primary);
     }
     .meta-value a {
-      color: var(--accent-primary);
+      color: #fb923c;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
     .meta-value a:hover { opacity: 0.8; }
+    .stat-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .stat-item {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 28px;
+      flex: 1;
+      min-width: 110px;
+    }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fb923c;
+      font-family: var(--font-mono);
+    }
+    .stat-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -248,7 +275,7 @@
 <!-- NAVBAR -->
 <nav id="navbar" class="navbar navbar-expand-lg scrolled" aria-label="Navegação principal">
   <div class="container">
-    <a class="navbar-brand" href="index.html">
+    <a class="navbar-brand" href="../index.html">
       <span class="brand-dot" aria-hidden="true"></span>
       WM<span class="accent">.</span>dev
     </a>
@@ -263,20 +290,15 @@
 
       <!-- Texto -->
       <div class="col-lg-6">
-        <a href="index.html#projects" class="back-link">
-          <i class="fa-solid fa-arrow-left"></i> Voltar aos projetos
-        </a>
-        <span class="project-hero-category">Plataforma Educacional</span>
-        <h1 class="project-hero-title">House Edu</h1>
+        <!--<span class="project-hero-category">Plataforma Cívica Digital</span>-->
+        <br>
+        <h1 class="project-hero-title">Djumbai</h1>
         <p class="project-hero-desc">
-          Plataforma de streaming educacional concebida sob o lema <em>"A educação é a arma mais poderosa para mudar o mundo"</em>. Proporciona um ambiente imersivo para alunos aprenderem, criarem contas e acederem a conteúdos pedagógicos.
+          Plataforma onde os moradores angolanos registam problemas comunitários — buracos nas estradas, cortes de água, lixo — e acompanham a resolução em tempo real. <em>"Os bairros de Angola melhoram quando falamos juntos."</em>
         </p>
         <div class="project-cta-row">
-          <a href="https://github.com/Groew-script/House-edu" target="_blank" rel="noopener noreferrer" class="btn-github">
-            <i class="fa-brands fa-github"></i> Ver no GitHub
-          </a>
-          <a href="index.html#projects" class="btn-back-port">
-            <i class="fa-solid fa-arrow-left"></i> Outros Projetos
+          <a href="../index.html#projects" class="btn-back-port">
+             Outros Projetos
           </a>
         </div>
       </div>
@@ -285,8 +307,8 @@
       <div class="col-lg-6">
         <div class="project-screenshot-wrap reveal-right">
           <img
-            src="assets/img/house-edu-preview.png"
-            alt="Screenshot da interface da House Edu — Plataforma de Streaming Educacional"
+            src="../assets/img/djumbai-preview.png"
+            alt="Screenshot da interface da Djumbai — Plataforma Cívica Digital de Angola"
             loading="eager"
           />
         </div>
@@ -303,41 +325,41 @@
 
       <div class="col-lg-7">
         <span class="detail-label">Visão Geral</span>
-        <h2 class="detail-heading">O que é a House Edu?</h2>
+        <h2 class="detail-heading">O que é o Djumbai?</h2>
         <p class="detail-text">
-          A <strong>House Edu</strong> é uma aplicação web focada em transmissão e consumo de conhecimento educativo em formato streaming. O projeto foi desenhado para facilitar a inclusão de alunos no ambiente digital, permitindo a criação de contas e o acesso descomplicado a videoaulas e materiais de apoio.
+          <strong>Djumbai</strong> é uma plataforma cívica digital criada para dar voz aos moradores angolanos. O nome, de origem Bantu, evoca o ato de falar juntos — e é exatamente isso que a plataforma promove: cidadãos que reportam problemas nos seus bairros e acompanham, em tempo real, o estado de cada resolução.
         </p>
         <p class="detail-text">
-          A interface foi construída com um layout moderno, clean e envolvente, apresentando áreas de boas-vindas com foco na motivação dos estudantes e navegação intuitiva.
+          A aplicação apresenta um painel de controlo com métricas ao vivo — reportes pendentes, em análise, resolvidos e rejeitados — permitindo transparência total entre a comunidade e os responsáveis. O design usa uma paleta terra/laranja que evoca calor humano e identidade africana, num layout clean e direto ao ponto.
         </p>
 
         <div class="mt-4">
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <div class="feature-text">
-              <h4>Streaming Educacional</h4>
-              <p>Ambiente estruturado para distribuição e reprodução fluida de conteúdos educativos.</p>
+              <h4>Reporte de Problemas Comunitários</h4>
+              <p>Moradores submetem ocorrências como buracos, falta de água ou lixo acumulado de forma simples e rápida.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-user-plus"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
             <div class="feature-text">
-              <h4>Onboarding e Gestão de Alunos</h4>
-              <p>Fluxo de registo simples com botões de "Criar Conta" e "Entrar" para início rápido.</p>
+              <h4>Painel de Acompanhamento em Tempo Real</h4>
+              <p>Dashboard com contadores de reportes por estado: Pendente, Em Análise, Resolvido e Rejeitado.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-desktop"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
             <div class="feature-text">
-              <h4>UI Moderna & Acessível</h4>
-              <p>Paleta azul educacional, cards com cantos arredondados e sombras suaves para foco na leitura.</p>
+              <h4>Exploração de Reportes por Zona</h4>
+              <p>Área dedicada para explorar e filtrar reportes ativos por bairro ou categoria de problema.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
             <div class="feature-text">
-              <h4>Responsividade Total</h4>
-              <p>Adaptado para computadores, tablets e smartphones de forma consistente.</p>
+              <h4>Autenticação e Gestão de Conta</h4>
+              <p>Fluxo de entrada e registo de conta com área de perfil do cidadão reportador.</p>
             </div>
           </div>
         </div>
@@ -348,19 +370,23 @@
         <div class="meta-box">
           <div class="meta-label">Repositório</div>
           <div class="meta-value">
-            <a href="https://github.com/Groew-script/House-edu" target="_blank" rel="noopener noreferrer">
-              github.com/Groew-script/House-edu
+            <a href="https://github.com/williammatetadev-rgb/Djumbai" target="_blank" rel="noopener noreferrer">
+              github.com/williammatetadev-rgb/Djumbai
             </a>
           </div>
         </div>
         <div class="meta-box">
           <div class="meta-label">Tipo de Projeto</div>
-          <div class="meta-value">Plataforma Web — Streaming Educativo</div>
+          <div class="meta-value">Plataforma Cívica Web — Gestão de Reportes</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Contexto</div>
+          <div class="meta-value">Angola · 2026 · Ao Vivo</div>
         </div>
         <div class="meta-box">
           <div class="meta-label">Estado</div>
-          <div class="meta-value" style="color: var(--accent-primary);">
-            <span style="display:inline-block;width:8px;height:8px;background:var(--accent-primary);border-radius:50%;margin-right:8px;animation:pulse-dot 1.5s infinite;"></span>
+          <div class="meta-value" style="color: #fb923c;">
+            <span style="display:inline-block;width:8px;height:8px;background:#fb923c;border-radius:50%;margin-right:8px;animation:pulse-dot 1.5s infinite;"></span>
             Publicado no GitHub
           </div>
         </div>
@@ -371,6 +397,7 @@
             <span class="tech-pill css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
             <span class="tech-pill js"><i class="fa-brands fa-js"></i> JavaScript</span>
             <span class="tech-pill php"><i class="fa-brands fa-php"></i> PHP</span>
+            <span class="tech-pill mysql"><i class="fa-solid fa-database"></i> MySQL</span>
             <span class="tech-pill git"><i class="fa-brands fa-git-alt"></i> Git</span>
           </div>
         </div>
@@ -383,13 +410,13 @@
 <!-- CTA FINAL -->
 <section class="detail-section">
   <div class="container text-center">
-    <span class="section-label" style="color:#3b82f6;">Código Aberto</span>
-    <h2 class="section-title mb-3">Conheça o Código no GitHub</h2>
+    <span class="section-label" style="color:#fb923c;">Código Aberto</span>
+    <h2 class="section-title mb-3">Conhece o Código no GitHub</h2>
     <p class="section-subtitle mx-auto mb-4">
-      Explore a estrutura, os componentes e a evolução do projeto House Edu no repositório oficial.
+      Explora a estrutura, o painel cívico e toda a lógica do Djumbai no repositório oficial.
     </p>
     <div class="d-flex justify-content-center gap-3 flex-wrap">
-      <a href="https://github.com/Groew-script/House-edu" target="_blank" rel="noopener noreferrer" class="btn-github">
+      <a href="https://github.com/williammatetadev-rgb/Djumbai" target="_blank" rel="noopener noreferrer" class="btn-github">
         <i class="fa-brands fa-github"></i> Abrir no GitHub
       </a>
     </div>
