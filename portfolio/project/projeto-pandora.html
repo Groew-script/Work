@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Pandora — Sistema de Biblioteca digital. Projeto desenvolvido por William Mateta." />
+  <meta name="description" content="Pandora — Sistema de Gestão de Biblioteca Offline desenvolvido por William Mateta." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pandora · Sistema de Biblioteca — William Mateta" />
-  <meta property="og:description" content="Plataforma digital de gestão e descoberta de livros." />
+  <meta property="og:title" content="Pandora · Sistema de Gestão de Biblioteca Offline — William Mateta" />
+  <meta property="og:description" content="Solução informática para auxiliar no controlo e administração das atividades de uma biblioteca sem depender de ligação à internet." />
   <meta property="og:image" content="assets/img/pandora-preview.png" />
-  <title>Pandora · Sistema de Biblioteca — William Mateta</title>
+  <title>Pandora · Sistema de Gestão de Biblioteca Offline — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,16 +17,16 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/pandora.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0e17'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%2306d6a0' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23120e0b'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%23c48246' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
 </head>
 <body>
 
 <!-- NAVBAR -->
 <nav id="navbar" class="navbar navbar-expand-lg scrolled" aria-label="Navegação principal">
   <div class="container">
-    <a class="navbar-brand" href="./index.html#projects">
-      <span class="brand-dot" aria-hidden="true"></span>
-      WM<span class="accent">.</span>dev
+    <a class="navbar-brand" href="../index.html#projects">
+      <span class="brand-dot" aria-hidden="true" style="background: var(--wood-primary); box-shadow: 0 0 10px var(--wood-primary);"></span>
+      WM<span class="accent" style="color: var(--wood-primary);">.</span>dev
     </a>
   </div>
 </nav>
@@ -43,7 +43,7 @@
         <br>
         <h1 class="project-hero-title">Pandora</h1>
         <p class="project-hero-desc">
-          Plataforma digital de gestão e descoberta de livros. O utilizador pode explorar acervos, consultar autores e aceder a conteúdos que inspiram, informam e transformam — tudo numa interface limpa e acessível.
+          O Pandora é um sistema de gestão de biblioteca offline, desenvolvido para auxiliar no controlo e na administração das atividades de uma biblioteca sem depender de ligação à internet.
         </p>
         <div class="project-cta-row">
           <a href="../index.html#projects" class="btn-back-port">
@@ -76,39 +76,44 @@
         <span class="detail-label">Visão Geral</span>
         <h2 class="detail-heading">O que é o Pandora?</h2>
         <p class="detail-text">
-          O <strong>Pandora</strong> é um sistema de biblioteca digital desenvolvido com foco na experiência do utilizador. O nome remete à ideia de abrir uma "caixa" cheia de conhecimento — livros, autores e conteúdos que expandem horizontes.
+          O <strong>Pandora</strong> é um sistema de gestão de biblioteca offline desenvolvido para informatizar e simplificar a rotina bibliotecária. O nome remete à ideia de centralizar num único lugar seguro todas as ferramentas necessárias para a gestão do conhecimento — catálogo de livros, autores e leitores.
         </p>
         <p class="detail-text">
-          A plataforma permite que utilizadores registados explorem o acervo disponível, naveguem por categorias e autores, e acedam ao conteúdo de forma organizada e intuitiva.
+          A aplicação foi concebida para operar sem depender de ligação à internet, permitindo que a instituição organize o acervo, controle empréstimos e devoluções, e faça a administração diária de forma ágil, segura e totalmente autónoma.
         </p>
 
         <div class="mt-4">
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
             <div class="feature-text">
-              <h4>Acervo Digital</h4>
-              <p>Exploração de livros e conteúdos organizados por categoria e autor.</p>
+              <h4>Gestão de Acervo</h4>
+              <p>Registo, categorização e consulta detalhada de livros e materiais disponíveis na biblioteca.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
             <div class="feature-text">
-              <h4>Sistema de Autenticação</h4>
-              <p>Entrada segura com conta de utilizador — botão "Entrar" presente na interface.</p>
+              <h4>Controlo de Empréstimos e Devoluções</h4>
+              <p>Acompanhamento prático da circulação de obras, prazos e histórico de devoluções.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+            <div class="feature-icon">
+              <span class="offline-icon-wrap" title="Sem necessidade de internet">
+                <i class="fa-solid fa-wifi"></i>
+                <span class="offline-slash"></span>
+              </span>
+            </div>
             <div class="feature-text">
-              <h4>Design Elegante</h4>
-              <p>Interface clara com tipografia forte, fundo neutro e hierarquia visual bem definida.</p>
+              <h4>Operação 100% Offline</h4>
+              <p>Funcionamento autónomo e ininterrupto, ideal para ambientes sem acesso estável à internet.</p>
             </div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
             <div class="feature-text">
-              <h4>Layout Responsivo</h4>
-              <p>Interface adaptável a múltiplos tamanhos de ecrã.</p>
+              <h4>Autenticação e Gestão de Leitores</h4>
+              <p>Acesso seguro ao painel administrativo e controlo simplificado dos utilizadores da biblioteca.</p>
             </div>
           </div>
         </div>
@@ -126,12 +131,12 @@
         </div>
         <div class="meta-box">
           <div class="meta-label">Tipo de Projeto</div>
-          <div class="meta-value">Sistema Web — Biblioteca Digital</div>
+          <div class="meta-value">Sistema de Gestão — Biblioteca Offline</div>
         </div>
         <div class="meta-box">
           <div class="meta-label">Estado</div>
-          <div class="meta-value" style="color: var(--accent-primary);">
-            <span style="display:inline-block;width:8px;height:8px;background:var(--accent-primary);border-radius:50%;margin-right:8px;animation:pulse-dot 1.5s infinite;"></span>
+          <div class="meta-value" style="color: var(--wood-primary);">
+            <span class="wood-pulse-dot"></span>
             Publicado no GitHub
           </div>
         </div>
@@ -155,7 +160,7 @@
 <!-- CTA FINAL -->
 <section class="detail-section">
   <div class="container text-center">
-    <span class="section-label" style="color:#8b5cf6;">Código Aberto</span>
+    <span class="section-label wood-accent">Código Aberto</span>
     <h2 class="section-title mb-3">Explora o Repositório</h2>
     <p class="section-subtitle mx-auto mb-4">
       Todo o código fonte está disponível no GitHub. Vê a estrutura, os commits e o progresso do projeto.
