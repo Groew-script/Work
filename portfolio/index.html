@@ -483,132 +483,220 @@
      PROJECTS SECTION
      ============================================================ -->
 <section id="projects" class="section-padding">
-  <div class="container">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="gradient-orb projects-orb-1" aria-hidden="true"></div>
+  <div class="gradient-orb projects-orb-2" aria-hidden="true"></div>
+
+  <div class="container position-relative">
 
     <div class="row justify-content-center text-center mb-5">
       <div class="col-lg-8 reveal">
         <span class="section-label">Projetos da minha autoria</span>
         <h2 class="section-title">O Que Estou Construindo</h2>
         <p class="section-subtitle mx-auto">
-          Projetos práticos demonstrando código limpo, interfaces modernas e responsividade.
+          Projetos práticos demonstrando código limpo, interfaces modernas e foco na experiência do utilizador.
         </p>
       </div>
     </div>
 
     <div class="row g-4">
 
-      <!-- Projeto 1: Pandora -->
-      <div class="col-md-6 reveal reveal-delay-2">
-        <div class="project-card">
+      <!-- Projeto 1 (Destaque): Pandora -->
+      <div class="col-12 reveal reveal-delay-1">
+        <article class="project-card project-card--featured project-theme-pandora">
           <a href="./project/projeto-pandora.html" class="project-preview" aria-label="Ver detalhes do projeto Pandora">
-            <img
-              src="assets/img/pandora-preview.png"
-              alt="Screenshot do projeto Pandora — Sistema de Biblioteca"
-              loading="lazy"
-            />
-            <div class="project-preview-overlay"></div>
+            <div class="project-browser">
+              <div class="project-browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-url">pandora.local</span>
+              </div>
+              <div class="project-browser-viewport">
+                <img
+                  src="assets/img/pandora-preview.png"
+                  alt="Screenshot do projeto Pandora — Sistema de Biblioteca"
+                  loading="lazy"
+                />
+                <span class="project-hover-pill">
+                  Explorar projeto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+              </div>
+            </div>
           </a>
+
           <div class="project-body">
-            <span class="project-category-badge" style="color: #c48246; border-color: rgba(196,130,70,0.35); background: rgba(196,130,70,0.1);">
-              Gestão de Biblioteca Offline
-            </span>
+            <div class="project-meta-top">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="project-featured-pill">
+                  <i class="fa-solid fa-star"></i> Destaque
+                </span>
+                <span class="project-category-badge">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  Gestão de Biblioteca Offline
+                </span>
+              </div>
+              <span class="project-index" aria-hidden="true">01</span>
+            </div>
+
             <h3 class="project-title">
-              <a href="./project/projeto-pandora.html" style="color: inherit;">Pandora</a>
+              <a href="./project/projeto-pandora.html">Pandora</a>
             </h3>
+
             <p class="project-desc">
-              Sistema de gestão de biblioteca offline desenvolvido para o controlo de acervo, administração de empréstimos e registo de leitores sem depender de ligação à internet.
+              Sistema de gestão de biblioteca 100% offline desenvolvido para o controlo completo de acervo, administração de empréstimos e registo de leitores sem depender de ligação à internet.
             </p>
+
+            <ul class="project-highlights">
+              <li><i class="fa-solid fa-check"></i> Controlo de livros, autores e empréstimos</li>
+              <li><i class="fa-solid fa-check"></i> Operação autónoma sem acesso à internet</li>
+            </ul>
+
             <div class="project-tags">
-              <span class="project-tag">Biblioteca</span>
-              <span class="project-tag">Offline</span>
               <span class="project-tag">HTML5</span>
               <span class="project-tag">CSS3</span>
               <span class="project-tag">JavaScript</span>
               <span class="project-tag">PHP</span>
               <span class="project-tag">MySQL</span>
             </div>
+
             <div class="project-links">
               <a href="./project/projeto-pandora.html" class="btn-project btn-project-filled">
-                <i class="fa-solid fa-circle-info"></i> Ver Detalhes
+                <span>Ver Detalhes</span>
+                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+              </a>
+              <a href="https://github.com/Groew-script/Pandora" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-outline" aria-label="Ver código do Pandora no GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>Código</span>
               </a>
             </div>
           </div>
-        </div>
+        </article>
       </div>
 
       <!-- Projeto 2: House-edu -->
-      <div class="col-md-6 reveal reveal-delay-3">
-        <div class="project-card">
+      <div class="col-md-6 reveal reveal-delay-2">
+        <article class="project-card project-theme-edu">
           <a href="./project/projeto-house-edu.html" class="project-preview" aria-label="Ver detalhes do projeto House Edu">
-            <img
-              src="assets/img/house-edu-preview.png"
-              alt="Screenshot do projeto House Edu — Plataforma de Streaming Educacional"
-              loading="lazy"
-            />
-            <div class="project-preview-overlay"></div>
+            <div class="project-browser">
+              <div class="project-browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-url">house-edu.app</span>
+              </div>
+              <div class="project-browser-viewport">
+                <img
+                  src="assets/img/house-edu-preview.png"
+                  alt="Screenshot do projeto House Edu — Plataforma de Streaming Educacional"
+                  loading="lazy"
+                />
+                <span class="project-hover-pill">
+                  Explorar projeto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+              </div>
+            </div>
           </a>
+
           <div class="project-body">
-            <span class="project-category-badge" style="color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.08);">
-              Streaming Educacional
-            </span>
+            <div class="project-meta-top">
+              <span class="project-category-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                Streaming Educacional
+              </span>
+              <span class="project-index" aria-hidden="true">02</span>
+            </div>
+
             <h3 class="project-title">
-              <a href="./project/projeto-house-edu.html" style="color: inherit;">House Edu</a>
+              <a href="./project/projeto-house-edu.html">House Edu</a>
             </h3>
+
             <p class="project-desc">
               Plataforma de streaming educacional concebida para inclusão e consumo de conteúdos pedagógicos, cadastro de alunos e navegação focada em aprendizagem.
             </p>
+
             <div class="project-tags">
-              <span class="project-tag">Streaming</span>
-              <span class="project-tag">Educação</span>
               <span class="project-tag">HTML5</span>
               <span class="project-tag">CSS3</span>
               <span class="project-tag">JavaScript</span>
               <span class="project-tag">PHP</span>
             </div>
+
             <div class="project-links">
               <a href="./project/projeto-house-edu.html" class="btn-project btn-project-filled">
-                <i class="fa-solid fa-circle-info"></i> Ver Detalhes
+                <span>Ver Detalhes</span>
+                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+              </a>
+              <a href="https://github.com/Groew-script/House-edu" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-outline" aria-label="Ver código do House Edu no GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>Código</span>
               </a>
             </div>
           </div>
-        </div>
+        </article>
       </div>
 
       <!-- Projeto 3: Djumbai -->
-      <div class="col-md-6 reveal reveal-delay-1">
-        <div class="project-card">
+      <div class="col-md-6 reveal reveal-delay-3">
+        <article class="project-card project-theme-djumbai">
           <a href="./project/projeto-djumbai.html" class="project-preview" aria-label="Ver detalhes do projeto Djumbai">
-            <img
-              src="assets/img/djumbai-preview.png"
-              alt="Screenshot do projeto Djumbai — Plataforma Cívica Digital de Angola"
-              loading="lazy"
-            />
-            <div class="project-preview-overlay"></div>
+            <div class="project-browser">
+              <div class="project-browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-url">djumbai.ao</span>
+              </div>
+              <div class="project-browser-viewport">
+                <img
+                  src="assets/img/djumbai-preview.png"
+                  alt="Screenshot do projeto Djumbai — Plataforma Cívica Digital de Angola"
+                  loading="lazy"
+                />
+                <span class="project-hover-pill">
+                  Explorar projeto <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+              </div>
+            </div>
           </a>
+
           <div class="project-body">
-            <span class="project-category-badge" style="color: #fb923c; border-color: rgba(251,146,60,0.3); background: rgba(251,146,60,0.08);">
-              Plataforma Cívica
-            </span>
+            <div class="project-meta-top">
+              <span class="project-category-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                Plataforma Cívica
+              </span>
+              <span class="project-index" aria-hidden="true">03</span>
+            </div>
+
             <h3 class="project-title">
-              <a href="./project/projeto-djumbai.html" style="color: inherit;">Djumbai</a>
+              <a href="./project/projeto-djumbai.html">Djumbai</a>
             </h3>
+
             <p class="project-desc">
               Plataforma cívica digital onde moradores angolanos registam problemas comunitários — buracos, cortes de água, lixo — e acompanham a resolução em tempo real.
             </p>
+
             <div class="project-tags">
-              <span class="project-tag">Cívico</span>
               <span class="project-tag">HTML5</span>
               <span class="project-tag">CSS3</span>
               <span class="project-tag">JavaScript</span>
               <span class="project-tag">PHP</span>
+              <span class="project-tag">MySQL</span>
             </div>
+
             <div class="project-links">
               <a href="./project/projeto-djumbai.html" class="btn-project btn-project-filled">
-                <i class="fa-solid fa-circle-info"></i> Ver Detalhes
+                <span>Ver Detalhes</span>
+                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+              </a>
+              <a href="https://github.com/williammatetadev-rgb/Djumbai" target="_blank" rel="noopener noreferrer" class="btn-project btn-project-outline" aria-label="Ver código do Djumbai no GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>Código</span>
               </a>
             </div>
           </div>
-        </div>
+        </article>
       </div>
 
     </div>
