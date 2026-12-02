@@ -77,43 +77,59 @@
 .btn-github {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--dj-primary);
+  gap: 9px;
+  background: linear-gradient(135deg, var(--dj-light) 0%, var(--dj-primary) 100%);
   color: #0a0e17;
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 13px 26px;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--dj-primary);
+  font-size: 0.92rem;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dj-primary);
+  box-shadow: 0 8px 24px rgba(251, 146, 60, 0.25);
   transition: all var(--transition-med);
 }
 
 .btn-github:hover {
-  background: transparent;
+  background: rgba(251, 146, 60, 0.14);
   color: var(--dj-light);
   border-color: var(--dj-light);
-  box-shadow: 0 0 25px var(--dj-glow);
+  box-shadow: 0 10px 28px var(--dj-glow);
   transform: translateY(-2px);
 }
 
 .btn-back-port {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: transparent;
-  color: var(--text-secondary);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-primary);
   font-weight: 600;
-  font-size: 0.95rem;
-  padding: 13px 26px;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--border-color);
+  font-size: 0.92rem;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dj-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: all var(--transition-med);
 }
 
-.btn-back-port:hover {
-  border-color: var(--dj-primary);
+.btn-back-port .btn-back-icon {
   color: var(--dj-light);
+  font-size: 0.85rem;
+  transition: transform 0.25s ease;
+}
+
+.btn-back-port:hover {
+  background: var(--dj-bg-tint);
+  border-color: var(--dj-primary);
+  color: #fff7ed;
+  box-shadow: 0 8px 24px rgba(251, 146, 60, 0.22);
   transform: translateY(-2px);
+}
+
+.btn-back-port:hover .btn-back-icon {
+  transform: translateX(-4px);
 }
 
 /* Moldura e preview da imagem */
