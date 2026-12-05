@@ -27,95 +27,103 @@ const onReady = (fn) => {
 };
 
 // ============================================
-// 1. NAVBAR — scroll behaviour & active links
+// 1. NAVBAR & MENU — Comportamento Customizado
 // ============================================
 
 function initNavbar() {
-  const navbar          = $('#navbar');
+  const body            = document.body;
   const floatingMenuBtn = $('#floatingMenuBtn');
-  const navLinks        = $$('.nav-link-custom');
+  const menuPanel       = $('#menuPanel');
+  const navLinks        = $$('.nav-link-custom, .menu-link');
   const sections        = $$('section[id]');
 
-  let lastScrollY = window.scrollY;
-  let ticking     = false;
+  const LIMITE_SCROLL = 60;      // a partir daqui (px) a navbar desaparece
 
-  function setFloatingMenuState(hidden) {
-    navbar.classList.toggle('nav-hidden', hidden);
-    if (floatingMenuBtn) {
-      floatingMenuBtn.classList.toggle('visible', hidden);
-      floatingMenuBtn.setAttribute('aria-expanded', String(!hidden));
-    }
+  // --- Painel do menu (abre por baixo do botão, recolhe para cima) ---
+  function menuAberto() {
+    return menuPanel.classList.contains('aberto');
   }
 
-  function updateNavbar() {
-    const currentY = window.scrollY;
+  function abrirMenu() {
+    menuPanel.classList.add('aberto');
+    floatingMenuBtn.classList.add('ativa');
+    floatingMenuBtn.setAttribute('aria-expanded', 'true');
+  }
 
-    // Add "scrolled" class after 20 px
-    navbar.classList.toggle('scrolled', currentY > 20);
+  function fecharMenu() {
+    menuPanel.classList.remove('aberto');
+    floatingMenuBtn.classList.remove('ativa');
+    floatingMenuBtn.setAttribute('aria-expanded', 'false');
+  }
 
-    // Keep navbar visible if mobile menu is currently open
-    const bsCollapse = document.getElementById('navbarNav');
-    const mobileMenuOpen = bsCollapse && bsCollapse.classList.contains('show');
+  function alternarMenu() {
+    if (menuAberto()) fecharMenu(); else abrirMenu();
+  }
 
-    // Hide navbar when scrolling down (> 80 px scrolled); show on scroll up
-    if (!mobileMenuOpen && currentY > lastScrollY && currentY > 80) {
-      setFloatingMenuState(true);
-    } else if (currentY < lastScrollY || currentY <= 80) {
-      setFloatingMenuState(false);
+  if (floatingMenuBtn) floatingMenuBtn.addEventListener('click', alternarMenu);
+
+  // Fecha com a tecla Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuAberto()) fecharMenu();
+  });
+
+  // Fecha ao clicar fora do painel
+  document.addEventListener('click', (e) => {
+    if (!menuAberto()) return;
+    if (menuPanel.contains(e.target) || floatingMenuBtn.contains(e.target)) return;
+    fecharMenu();
+  });
+
+  // --- Navbar + logo: desaparecem ao descer e voltam ao chegar ao topo ---
+  function esconderNav() {
+    body.classList.add('nav-escondida');
+  }
+
+  function mostrarNav() {
+    body.classList.remove('nav-escondida');
+    fecharMenu();
+  }
+
+  // --- Scroll: esconder/mostrar a nav + marcar o link da secção atual ---
+  function aoFazerScroll() {
+    const y = window.scrollY;
+    const escondida = body.classList.contains('nav-escondida');
+
+    if (y <= 2) {
+      // Chegou ao topo da página: a navbar (com a logo) volta a aparecer
+      if (escondida) mostrarNav();
+    } else if (y > LIMITE_SCROLL && !escondida) {
+      // Desceu a página: a navbar e a logo desaparecem, fica só o botão Menu
+      esconderNav();
     }
-    lastScrollY = currentY;
 
-    // Active section highlighting
-    let currentSection = '';
+    let secaoAtual = '';
     sections.forEach((sec) => {
-      const offset = sec.offsetTop - 100;
-      if (currentY >= offset) {
-        currentSection = sec.getAttribute('id');
-      }
+      if (y >= sec.offsetTop - 100) secaoAtual = sec.getAttribute('id');
     });
 
     navLinks.forEach((link) => {
-      const href = link.getAttribute('href').replace('#', '');
-      link.classList.toggle('active', href === currentSection);
-    });
-
-    ticking = false;
-  }
-
-  if (floatingMenuBtn) {
-    floatingMenuBtn.addEventListener('click', () => {
-      setFloatingMenuState(false);
-      // On mobile viewports, also expand the collapsed menu
-      const bsCollapse = document.getElementById('navbarNav');
-      const toggler    = $('#navbarToggler');
-      if (window.innerWidth < 992 && bsCollapse && !bsCollapse.classList.contains('show') && toggler) {
-        toggler.click();
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        link.classList.toggle('active', href.replace('#', '') === secaoAtual);
       }
     });
   }
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(updateNavbar);
-      ticking = true;
-    }
-  }, { passive: true });
+  window.addEventListener('scroll', aoFazerScroll, { passive: true });
+  aoFazerScroll(); // ajusta já ao carregar (caso a página abra a meio)
 
-  // Smooth scroll on nav clicks
+  // --- Clique nos links: fecha o menu e faz scroll suave até à secção ---
   navLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
       const targetId = link.getAttribute('href');
-      const target   = $(targetId);
-      if (target) {
-        const offset = target.offsetTop - 70;
-        window.scrollTo({ top: offset, behavior: 'smooth' });
+      if (menuAberto()) fecharMenu();
 
-        // Close Bootstrap mobile menu if open
-        const bsCollapse = document.getElementById('navbarNav');
-        if (bsCollapse && bsCollapse.classList.contains('show')) {
-          const toggler = $('#navbarToggler');
-          if (toggler) toggler.click();
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const target = $(targetId);
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
         }
       }
     });

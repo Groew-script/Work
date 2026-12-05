@@ -149,7 +149,7 @@ section {
 }
 
 /* ============================================
-   NAVIGATION
+   NAVIGATION & MENU
    ============================================ */
 #navbar {
   position: fixed;
@@ -158,30 +158,67 @@ section {
   right: 0;
   z-index: 1000;
   height: var(--navbar-height);
-  background: rgba(10, 14, 23, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: transparent; /* Inicialmente transparente */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom: 1px solid transparent;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color var(--transition-med),
-              box-shadow var(--transition-med);
+  transition: all 0.4s ease-in-out;
 }
 
-#navbar.scrolled {
-  border-bottom-color: var(--border-color);
-  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+/* A navbar (links) aparece no topo da página. Depois do scroll, o JS põe
+   a classe "nav-escondida" no <body> e ela desaparece (só a logo fica). */
+#navbarNav {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out, visibility 0s;
 }
 
-#navbar.nav-hidden {
-  transform: translateY(-100%);
+body.nav-escondida #navbar {
+  pointer-events: none; /* a barra vazia não bloqueia cliques na página */
 }
 
-/* Floating Menu Button (appears when navbar hides on scroll) */
+body.nav-escondida #navbarNav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out, visibility 0s linear 0.4s;
+}
+
+/* A logo aparece junto com a navbar (no topo) e desaparece quando a navbar some,
+   para só ficar o botão Menu flutuante e não distrair o utilizador */
+.navbar-brand {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  z-index: 1002;
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.4s ease-in-out, visibility 0s;
+}
+
+body.nav-escondida .navbar-brand {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out, visibility 0s linear 0.4s;
+}
+
+/* Floating Menu Button - Sempre disponível */
 .floating-menu-btn {
   position: fixed;
   top: 16px;
   right: 20px;
-  z-index: 1001;
+  z-index: 2100; /* acima do painel (2000), para poder clicar de novo e recolher */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -190,7 +227,7 @@ section {
   background: rgba(17, 24, 39, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  border: 1px solid var(--proj-border, rgba(59, 130, 246, 0.4));
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.82rem;
@@ -198,34 +235,142 @@ section {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(59, 130, 246, 0.18);
-  opacity: 0;
-  transform: translateY(-18px) scale(0.9);
-  pointer-events: none;
-  transition: opacity 0.3s ease,
-              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              border-color var(--transition-fast),
-              box-shadow var(--transition-fast),
-              background var(--transition-fast);
-}
-
-.floating-menu-btn.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-  animation: floating-menu-pulse 3s ease-in-out infinite;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px var(--proj-glow, rgba(59, 130, 246, 0.18));
+  transition: all 0.3s ease-in-out;
 }
 
 .floating-menu-btn:hover {
   background: rgba(22, 27, 39, 0.96);
-  border-color: var(--accent-primary);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(59, 130, 246, 0.38);
-  transform: translateY(-2px) scale(1.03);
+  border-color: var(--proj-primary, var(--accent-primary));
+  transform: scale(1.05);
 }
 
-.floating-menu-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 3px;
+/* Botão Menu só aparece quando a navbar desaparece (depois do scroll) */
+.floating-menu-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+}
+
+body.nav-escondida .floating-menu-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+body.nav-escondida .floating-menu-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Em ecrãs pequenos não cabem 5 links na barra: o botão Menu fica sempre visível */
+@media (max-width: 991px) {
+  #navbarNav { display: none; }
+  .floating-menu-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+/* Painel do Menu: pequeno e minimalista, por baixo do botão Menu.
+   Abre a descer a partir do botão e recolhe a subir de volta para ele. */
+.menu-panel {
+  position: fixed;
+  top: 66px;
+  right: 20px;
+  width: 190px;
+  padding: 6px;
+  background: rgba(15, 20, 32, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+
+  /* Fechado: totalmente "cortado" por baixo (recolhido junto ao botão) */
+  clip-path: inset(0 -40px 100% -40px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: clip-path 0.4s ease-in-out, opacity 0.3s ease-in-out, visibility 0s linear 0.4s;
+}
+
+.menu-panel.aberto {
+  /* Aberto: o corte desaparece e o painel "desce" revelando as opções */
+  clip-path: inset(0 -40px -40px -40px);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: clip-path 0.4s ease-in-out, opacity 0.3s ease-in-out, visibility 0s;
+}
+
+.menu-panel-content {
+  width: 100%;
+}
+
+.menu-panel-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* As opções aparecem uma a seguir à outra, de forma discreta */
+.menu-panel-nav li {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.menu-panel.aberto .menu-panel-nav li {
+  opacity: 1;
+  transform: none;
+}
+
+.menu-panel.aberto .menu-panel-nav li:nth-child(1) { transition-delay: 0.10s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(2) { transition-delay: 0.14s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(3) { transition-delay: 0.18s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(4) { transition-delay: 0.22s; }
+.menu-panel.aberto .menu-panel-nav li:nth-child(5) { transition-delay: 0.26s; }
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 8px;
+  text-align: left;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+/* Pontinho discreto: aparece ao passar o rato e na secção atual */
+.menu-link::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--proj-primary, var(--accent-primary));
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.menu-link:hover,
+.menu-link.active {
+  color: var(--text-primary);
+}
+
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-link:hover::before,
+.menu-link.active::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .floating-menu-icon {
@@ -241,36 +386,19 @@ section {
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: var(--accent-primary);
-  transition: transform 0.25s ease, width 0.25s ease;
+  background: var(--proj-primary, var(--accent-primary));
+  transition: all 0.3s ease;
 }
 
-.floating-menu-icon span:nth-child(2) {
-  width: 70%;
+/* Estilos adicionais para a animação do botão quando aberto */
+.floating-menu-btn.ativa .floating-menu-icon span:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
 }
-
-.floating-menu-btn:hover .floating-menu-icon span:nth-child(2) {
-  width: 100%;
+.floating-menu-btn.ativa .floating-menu-icon span:nth-child(2) {
+  opacity: 0;
 }
-
-@keyframes floating-menu-pulse {
-  0%, 100% {
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 16px rgba(59, 130, 246, 0.18);
-  }
-  50% {
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 26px rgba(59, 130, 246, 0.36);
-  }
-}
-
-.navbar-brand {
-  font-family: var(--font-mono);
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-primary) !important;
-  letter-spacing: -0.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.floating-menu-btn.ativa .floating-menu-icon span:nth-child(3) {
+  transform: translateY(-4.5px) rotate(-45deg);
 }
 
 .navbar-brand .brand-dot {

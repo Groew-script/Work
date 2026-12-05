@@ -49,15 +49,8 @@
       WM<span class="accent">.</span>dev
     </a>
 
-    <!-- Mobile toggler -->
-    <button class="navbar-toggler border-0" id="navbarToggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <i class="fa-solid fa-bars" style="color: var(--text-secondary); font-size: 1.1rem;"></i>
-    </button>
-
     <!-- Nav links -->
-    <div class="collapse navbar-collapse" id="navbarNav">
+    <div class="custom-nav-links" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item"><a class="nav-link-custom" href="#about">Sobre</a></li>
         <li class="nav-item"><a class="nav-link-custom" href="#skills">Competências</a></li>
@@ -70,12 +63,12 @@
   </div>
 </nav>
 
-<!-- Floating Menu Button (shown when navbar hides on scroll) -->
+<!-- Floating Menu Button -->
 <button
   id="floatingMenuBtn"
   class="floating-menu-btn"
   type="button"
-  aria-label="Mostrar menu de navegação"
+  aria-label="Alternar menu"
   aria-expanded="false"
 >
   <span class="floating-menu-icon" aria-hidden="true">
@@ -83,6 +76,19 @@
   </span>
   <span class="floating-menu-label">Menu</span>
 </button>
+
+<!-- Painel do Menu (Abre de baixo para cima) -->
+<div id="menuPanel" class="menu-panel">
+  <div class="menu-panel-content">
+    <ul class="menu-panel-nav">
+      <li><a href="#about" class="menu-link">Sobre</a></li>
+      <li><a href="#skills" class="menu-link">Competências</a></li>
+      <li><a href="#projects" class="menu-link">Projetos</a></li>
+      <li><a href="#experience" class="menu-link">Experiência</a></li>
+      <li><a href="#contact" class="menu-link">Contacto</a></li>
+    </ul>
+  </div>
+</div>
 
 <!-- ============================================================
      HERO SECTION
