@@ -15,6 +15,9 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 /**
  * Run a callback once the DOM is fully parsed.
  */
+const prefersReducedMotion = () =>
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const onReady = (fn) => {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', fn);
@@ -28,12 +31,21 @@ const onReady = (fn) => {
 // ============================================
 
 function initNavbar() {
-  const navbar   = $('#navbar');
-  const navLinks = $$('.nav-link-custom');
-  const sections = $$('section[id]');
+  const navbar          = $('#navbar');
+  const floatingMenuBtn = $('#floatingMenuBtn');
+  const navLinks        = $$('.nav-link-custom');
+  const sections        = $$('section[id]');
 
-  let lastScrollY   = window.scrollY;
-  let ticking       = false;
+  let lastScrollY = window.scrollY;
+  let ticking     = false;
+
+  function setFloatingMenuState(hidden) {
+    navbar.classList.toggle('nav-hidden', hidden);
+    if (floatingMenuBtn) {
+      floatingMenuBtn.classList.toggle('visible', hidden);
+      floatingMenuBtn.setAttribute('aria-expanded', String(!hidden));
+    }
+  }
 
   function updateNavbar() {
     const currentY = window.scrollY;
@@ -41,11 +53,15 @@ function initNavbar() {
     // Add "scrolled" class after 20 px
     navbar.classList.toggle('scrolled', currentY > 20);
 
-    // Hide navbar when scrolling down fast (> 80 px scrolled); show on up
-    if (currentY > lastScrollY && currentY > 80) {
-      navbar.classList.add('nav-hidden');
-    } else {
-      navbar.classList.remove('nav-hidden');
+    // Keep navbar visible if mobile menu is currently open
+    const bsCollapse = document.getElementById('navbarNav');
+    const mobileMenuOpen = bsCollapse && bsCollapse.classList.contains('show');
+
+    // Hide navbar when scrolling down (> 80 px scrolled); show on scroll up
+    if (!mobileMenuOpen && currentY > lastScrollY && currentY > 80) {
+      setFloatingMenuState(true);
+    } else if (currentY < lastScrollY || currentY <= 80) {
+      setFloatingMenuState(false);
     }
     lastScrollY = currentY;
 
@@ -64,6 +80,18 @@ function initNavbar() {
     });
 
     ticking = false;
+  }
+
+  if (floatingMenuBtn) {
+    floatingMenuBtn.addEventListener('click', () => {
+      setFloatingMenuState(false);
+      // On mobile viewports, also expand the collapsed menu
+      const bsCollapse = document.getElementById('navbarNav');
+      const toggler    = $('#navbarToggler');
+      if (window.innerWidth < 992 && bsCollapse && !bsCollapse.classList.contains('show') && toggler) {
+        toggler.click();
+      }
+    });
   }
 
   window.addEventListener('scroll', () => {
@@ -164,6 +192,7 @@ function initTypingAnimation() {
 function initParticles() {
   const canvas = $('#particles-canvas');
   if (!canvas) return;
+  if (prefersReducedMotion()) return;
 
   const ctx = canvas.getContext('2d');
   let W, H;
@@ -264,6 +293,11 @@ function initScrollReveal() {
   const revealEls = $$('.reveal, .reveal-left, .reveal-right');
 
   if (!revealEls.length) return;
+
+  if (prefersReducedMotion()) {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+    return;
+  }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -461,6 +495,9 @@ function initHashNav() {
 // ============================================
 
 function initCardTilt() {
+  if (prefersReducedMotion()) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+
   $$('.project-card').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
       const rect   = card.getBoundingClientRect();
