@@ -330,6 +330,7 @@ function initScrollReveal() {
 function initContactForm() {
   const form = $('#contactForm');
   if (!form) return;
+  const FORM_ENDPOINT = ''; // Cola aqui o link do Formspree ou Web3Forms se usares alojamento estático
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -345,7 +346,7 @@ function initContactForm() {
     const message = msgInput ? msgInput.value.trim() : '';
 
     if (!name) {
-      showToast('Por favor, preenche o seu nome.', 'error');
+      showToast('Por favor, preenche o teu nome.', 'error');
       if (nameInput) nameInput.focus();
       return;
     }
@@ -383,10 +384,30 @@ function initContactForm() {
       );
       window.location.href = `mailto:williammateta.dev@gmail.com?subject=${mailSubject}&body=${mailBody}`;
       btn.innerHTML = '<i class="fa-solid fa-check"></i> Cliente de E-mail Aberto!';
-      showToast('A abrir o seu cliente de e-mail para concluir o envio.');
+      showToast('A abrir o teu cliente de e-mail para concluir o envio.');
       form.reset();
       resetButton();
     };
+
+    if (FORM_ENDPOINT) {
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      })
+        .then(async (res) => {
+          if (res.ok) {
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Mensagem Enviada!';
+            showToast('Mensagem enviada com sucesso!');
+            form.reset();
+            resetButton();
+          } else {
+            fallbackMailto();
+          }
+        })
+        .catch(() => fallbackMailto());
+      return;
+    }
 
     if (!window.location.protocol.startsWith('http')) {
       fallbackMailto();
@@ -399,7 +420,8 @@ function initContactForm() {
       body: JSON.stringify({ name, email, subject, message }),
     })
       .then(async (res) => {
-        if (res.status === 404 || res.status === 405) {
+        const contentType = res.headers.get('content-type');
+        if (res.status === 404 || res.status === 405 || !contentType || !contentType.includes('application/json')) {
           fallbackMailto();
           return;
         }
@@ -413,7 +435,6 @@ function initContactForm() {
         resetButton();
       })
       .catch((err) => {
-        // Se o servidor.js não estiver a correr (ex.: alojamento estático), usa mailto como alternativa
         if (err instanceof TypeError || err.message === 'Failed to fetch') {
           fallbackMailto();
           return;

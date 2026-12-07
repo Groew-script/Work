@@ -3,12 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Pandora — Sistema de Gestão de Biblioteca Offline desenvolvido por William Mateta." />
+  <meta name="description" content="Djumbai — Plataforma Cívica Digital de Angola. Projeto desenvolvido por William Mateta." />
+  <!-- Open Graph / Partilha em Redes Sociais -->
+  <!-- Nota: Se o repositório for renomeado no GitHub, atualize a URL base abaixo -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pandora · Sistema de Gestão de Biblioteca Offline — William Mateta" />
-  <meta property="og:description" content="Solução informática para auxiliar no controlo e administração das atividades de uma biblioteca sem depender de ligação à internet." />
-  <meta property="og:image" content="assets/img/pandora-preview.png" />
-  <title>Pandora · Sistema de Gestão de Biblioteca Offline — William Mateta</title>
+  <meta property="og:url" content="https://groew-script.github.io/Work/project/projeto-djumbai.html" />
+  <meta property="og:title" content="Djumbai · Plataforma Cívica Digital — William Mateta" />
+  <meta property="og:description" content="Plataforma onde moradores angolanos registam problemas comunitários e acompanham a resolução em tempo real." />
+  <meta property="og:image" content="https://groew-script.github.io/Work/assets/img/djumbai-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Djumbai · Plataforma Cívica Digital — William Mateta" />
+  <meta name="twitter:description" content="Plataforma onde moradores angolanos registam problemas comunitários e acompanham a resolução em tempo real." />
+  <meta name="twitter:image" content="https://groew-script.github.io/Work/assets/img/djumbai-preview.jpg" />
+  <title>Djumbai · Plataforma Cívica Digital — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,8 +24,8 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/project-detail.css" />
-  <link rel="stylesheet" href="../assets/css/pandora.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23120e0b'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%23c48246' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="stylesheet" href="../assets/css/dj.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23190e06'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%23fb923c' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
 </head>
 <body>
 
@@ -26,8 +33,8 @@
 <nav id="navbar" class="navbar navbar-expand-lg scrolled" aria-label="Navegação principal">
   <div class="container d-flex align-items-center justify-content-between">
     <a class="navbar-brand" href="../index.html#projects">
-      <span class="brand-dot" aria-hidden="true" style="background: var(--wood-primary); box-shadow: 0 0 10px var(--wood-primary);"></span>
-      WM<span class="accent" style="color: var(--wood-primary);">.</span>dev
+      <span class="brand-dot" aria-hidden="true" style="background: var(--dj-primary); box-shadow: 0 0 10px var(--dj-primary);"></span>
+      WM<span class="accent" style="color: var(--dj-primary);">.</span>dev
     </a>
     <div class="d-flex align-items-center gap-3" id="navbarNav">
       <a class="nav-link-custom active" href="../index.html#projects">Projetos</a>
@@ -70,11 +77,11 @@
       <div class="col-lg-6">
         <span class="project-hero-pill">
           <span class="pill-dot" aria-hidden="true"></span>
-          Gestão de Biblioteca Offline
+          Plataforma Cívica Digital
         </span>
-        <h1 class="project-hero-title">Pandora</h1>
+        <h1 class="project-hero-title">Djumbai</h1>
         <p class="project-hero-desc">
-          O Pandora é um sistema de gestão de biblioteca offline, desenvolvido para auxiliar no controlo e na administração das atividades de uma biblioteca sem depender de ligação à internet.
+          Plataforma onde os moradores angolanos registam problemas comunitários — buracos nas estradas, cortes de água, lixo — e acompanham a resolução em tempo real. <em>"Os bairros de Angola melhoram quando falamos juntos."</em>
         </p>
       </div>
 
@@ -86,15 +93,18 @@
               <div class="detail-browser-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="detail-browser-url">pandora.local</span>
+              <span class="detail-browser-url">djumbai.ao</span>
             </div>
-            <img
-              src="../assets/img/pandora-preview.jpg"
-              alt="Screenshot da interface do Pandora — Sistema de Biblioteca"
-              width="1200"
-              height="684"
-              loading="eager"
-            />
+            <picture>
+              <source srcset="../assets/img/djumbai-preview.webp" type="image/webp" />
+              <img
+                src="../assets/img/djumbai-preview.jpg"
+                alt="Screenshot da interface da Djumbai — Plataforma Cívica Digital de Angola"
+                width="1024"
+                height="583"
+                loading="eager"
+              />
+            </picture>
           </div>
         </div>
       </div>
@@ -110,46 +120,41 @@
 
       <div class="col-lg-7">
         <span class="detail-label">Visão Geral</span>
-        <h2 class="detail-heading">O que é o Pandora?</h2>
+        <h2 class="detail-heading">O que é o Djumbai?</h2>
         <p class="detail-text">
-          O <strong>Pandora</strong> é um sistema de gestão de biblioteca offline desenvolvido para informatizar e simplificar a rotina bibliotecária. O nome remete à ideia de centralizar num único lugar seguro todas as ferramentas necessárias para a gestão do conhecimento — catálogo de livros, autores e leitores.
+          <strong>Djumbai</strong> é uma plataforma cívica digital criada para dar voz aos moradores angolanos. O nome, de origem Bantu, evoca o ato de falar juntos — e é exatamente isso que a plataforma promove: cidadãos que reportam problemas nos seus bairros e acompanham, em tempo real, o estado de cada resolução.
         </p>
         <p class="detail-text">
-          A aplicação foi concebida para operar sem depender de ligação à internet, permitindo que a instituição organize o acervo, controle empréstimos e devoluções, e faça a administração diária de forma ágil, segura e totalmente autónoma.
+          A aplicação apresenta um painel de controlo com métricas ao vivo — reportes pendentes, em análise, resolvidos e rejeitados — permitindo transparência total entre a comunidade e os responsáveis. O design usa uma paleta terra/laranja que evoca calor humano e identidade africana, num layout clean e direto ao ponto.
         </p>
 
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <div class="feature-text">
-              <h4>Gestão de Acervo</h4>
-              <p>Registo, categorização e consulta detalhada de livros e materiais disponíveis na biblioteca.</p>
+              <h4>Reporte Comunitário</h4>
+              <p>Moradores submetem ocorrências como buracos, falta de água ou lixo acumulado de forma simples e rápida.</p>
             </div>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
             <div class="feature-text">
-              <h4>Controlo de Empréstimos</h4>
-              <p>Acompanhamento prático da circulação de obras, prazos e histórico de devoluções.</p>
+              <h4>Painel em Tempo Real</h4>
+              <p>Dashboard com contadores de reportes por estado: Pendente, Em Análise, Resolvido e Rejeitado.</p>
             </div>
           </div>
           <div class="feature-card">
-            <div class="feature-icon">
-              <span class="offline-icon-wrap" title="Sem necessidade de internet">
-                <i class="fa-solid fa-wifi"></i>
-                <span class="offline-slash"></span>
-              </span>
-            </div>
+            <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
             <div class="feature-text">
-              <h4>Operação 100% Offline</h4>
-              <p>Funcionamento autónomo e ininterrupto, ideal para ambientes sem acesso estável à internet.</p>
+              <h4>Exploração por Zona</h4>
+              <p>Área dedicada para explorar e filtrar reportes ativos por bairro ou categoria de problema.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
             <div class="feature-text">
-              <h4>Gestão de Leitores</h4>
-              <p>Acesso seguro ao painel administrativo e controlo simplificado dos utilizadores da biblioteca.</p>
+              <h4>Gestão de Conta</h4>
+              <p>Fluxo de entrada e registo de conta com área de perfil do cidadão reportador.</p>
             </div>
           </div>
         </div>
@@ -171,15 +176,15 @@
           <div class="meta-row">
             <div class="meta-label">Repositório</div>
             <div class="meta-value">
-              <a href="https://github.com/Groew-script/Pandora" target="_blank" rel="noopener noreferrer">
-                github.com/Groew-script/Pandora <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+              <a href="https://github.com/williammatetadev-rgb/Djumbai" target="_blank" rel="noopener noreferrer">
+                github.com/williammatetadev-rgb/Djumbai <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
               </a>
             </div>
           </div>
 
           <div class="meta-row">
             <div class="meta-label">Tipo de Projeto</div>
-            <div class="meta-value">Sistema de Gestão — Biblioteca Offline</div>
+            <div class="meta-value">Plataforma Cívica Web — Gestão de Reportes</div>
           </div>
 
           <div class="meta-row">
@@ -204,13 +209,13 @@
 <section class="detail-section">
   <div class="container">
     <div class="detail-cta-card text-center">
-      <span class="section-label wood-accent">Código Aberto</span>
-      <h2 class="section-title mb-3">Explora o Repositório</h2>
+      <span class="section-label orange-accent">Código Aberto</span>
+      <h2 class="section-title mb-3">Conhece o Código no GitHub</h2>
       <p class="section-subtitle mx-auto mb-4">
-        Todo o código fonte está disponível no GitHub. Vê a estrutura, os commits e o progresso do projeto.
+        Explora a estrutura, o painel cívico e toda a lógica do Djumbai no repositório oficial.
       </p>
       <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="https://github.com/Groew-script/Pandora" target="_blank" rel="noopener noreferrer" class="btn-github">
+        <a href="https://github.com/williammatetadev-rgb/Djumbai" target="_blank" rel="noopener noreferrer" class="btn-github">
           <i class="fa-brands fa-github"></i> Abrir no GitHub
         </a>
       </div>
@@ -252,7 +257,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/menu-projeto.js"></script>
 <script>
-  // Scroll reveal simples para a página de detalhe
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {

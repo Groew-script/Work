@@ -51,6 +51,7 @@
    ============================================ */
 .project-detail-hero {
   min-height: 68vh;
+  min-height: 68dvh;
   display: flex;
   align-items: center;
   background: var(--bg-primary);

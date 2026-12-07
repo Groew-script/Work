@@ -143,7 +143,7 @@ async function handleContact(req, res) {
   const message = String(payload.message || '').trim();
 
   if (!name) {
-    return sendJson(res, 400, { ok: false, error: 'Por favor, preenche o seu nome.' });
+    return sendJson(res, 400, { ok: false, error: 'Por favor, preenche o teu nome.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return sendJson(res, 400, { ok: false, error: 'Por favor, insere um e-mail válido.' });
@@ -185,8 +185,8 @@ function serveStatic(req, res, urlPath) {
   const relativePath = cleanPath === '/' ? 'index.html' : cleanPath.replace(/^\/+/, '');
   const fullPath = path.normalize(path.join(ROOT_DIR, relativePath));
 
-  // Impede acesso fora da pasta do portfólio ou a ficheiros internos
-  if (!fullPath.startsWith(ROOT_DIR) || BLOCKED_FILES.has(path.basename(fullPath))) {
+  // Bloqueia acesso fora da pasta e a ficheiros/pastas ocultas
+  if (!fullPath.startsWith(ROOT_DIR + path.sep) || path.basename(fullPath).startsWith('.') || BLOCKED_FILES.has(path.basename(fullPath))) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Acesso negado');
     return;

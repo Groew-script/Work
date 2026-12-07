@@ -483,6 +483,7 @@ body.nav-escondida .floating-menu-btn:hover {
    ============================================ */
 #hero {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   background: var(--bg-primary);
