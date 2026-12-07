@@ -2,7 +2,7 @@
 
 Portfólio moderno de desenvolvedor Web Front-End com aspiração a Full Stack. Construído com HTML5, CSS3 moderno (variáveis e suporte responsivo nativo), JavaScript modular e um servidor Node.js opcional para envio local de mensagens via SMTP.
 
-🔗 **Acesse online:** [https://groew-script.github.io/Work/](https://groew-script.github.io/Work/)
+🔗 **Acesse online:** [https://work-portfolio-kappa-tawny.vercel.app/](https://work-portfolio-kappa-tawny.vercel.app/)
 
 ---
 
@@ -20,7 +20,7 @@ Portfólio moderno de desenvolvedor Web Front-End com aspiração a Full Stack. 
 .
 ├── assets/             # Ficheiros estáticos globais
 │   ├── css/            # Folhas de estilo (style.css, project-detail.css, temas)
-│   ├── js/             # Lógica cliente (script.js)
+│   ├── js/             # Lógica cliente, servidor HTTP local com suporte a e-mail e rotas de API (script.js/servidor.js)
 │   └── img/            # Screenshots e pré-visualizações (.webp, .jpg, .png)
 ├── project/            # Páginas de detalhes individuais dos projetos
 │   ├── doc/            # Ficheiros adicionais para download (CV em PDF)
@@ -33,7 +33,6 @@ Portfólio moderno de desenvolvedor Web Front-End com aspiração a Full Stack. 
 ├── index.html          # Página inicial e estrutura principal
 ├── package.json        # Configuração de scripts e dependências do Node.js
 ├── README.md           # Documentação do projeto
-└── servidor.js         # Servidor HTTP local com suporte a e-mail e rotas de API
 ```
 
 ---
