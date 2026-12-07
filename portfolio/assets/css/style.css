@@ -262,13 +262,13 @@ body.nav-escondida .floating-menu-btn:hover {
   transform: scale(1.05);
 }
 
-/* Em ecrãs pequenos não cabem 5 links na barra: o botão Menu fica sempre visível */
-@media (max-width: 991px) {
-  #navbarNav { display: none; }
+/* Em ecrãs pequenos e médios, garantimos que a navbar não interfere com o botão flutuante */
+@media (max-width: 1200px) {
+  #navbarNav { display: none !important; }
   .floating-menu-btn {
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
   }
 }
 
