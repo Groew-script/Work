@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, '..');
 const MESSAGES_FILE = path.join(ROOT_DIR, 'mensagens.json');
 const RECIPIENT_EMAIL = 'williammateta.dev@gmail.com';
 
@@ -185,8 +185,8 @@ function serveStatic(req, res, urlPath) {
   const relativePath = cleanPath === '/' ? 'index.html' : cleanPath.replace(/^\/+/, '');
   const fullPath = path.normalize(path.join(ROOT_DIR, relativePath));
 
-  // Bloqueia acesso fora da pasta e a ficheiros/pastas ocultas
-  if (!fullPath.startsWith(ROOT_DIR + path.sep) || path.basename(fullPath).startsWith('.') || BLOCKED_FILES.has(path.basename(fullPath))) {
+  // Bloqueia acesso fora da pasta e a ficheiros/pastas ocultas ou de servidor
+  if (!fullPath.startsWith(ROOT_DIR + path.sep) || path.basename(fullPath).startsWith('.') || BLOCKED_FILES.has(path.basename(fullPath)) || relativePath.startsWith('api/')) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Acesso negado');
     return;

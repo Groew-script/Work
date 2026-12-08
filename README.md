@@ -20,7 +20,7 @@ Portfólio moderno de desenvolvedor Web Front-End com aspiração a Full Stack. 
 .
 ├── assets/             # Ficheiros estáticos globais
 │   ├── css/            # Folhas de estilo (style.css, project-detail.css, temas)
-│   ├── js/             # Lógica cliente, servidor HTTP local com suporte a e-mail e rotas de API (script.js/servidor.js)
+│   ├── js/             # Lógica cliente, servidor HTTP local com suporte a e-mail e   rotas de API (script.js/servidor.js)
 │   └── img/            # Screenshots e pré-visualizações (.webp, .jpg, .png)
 ├── project/            # Páginas de detalhes individuais dos projetos
 │   ├── doc/            # Ficheiros adicionais para download (CV em PDF)
