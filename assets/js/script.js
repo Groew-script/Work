@@ -457,8 +457,16 @@ function showToast(message, type = 'success') {
 
   const iconClass = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
   const toast = document.createElement('div');
-  toast.className  = `toast-notification${type === 'error' ? ' toast-error' : ''}`;
-  toast.innerHTML  = `<i class="fa-solid ${iconClass}"></i> ${message}`;
+  toast.className = `toast-notification${type === 'error' ? ' toast-error' : ''}`;
+  toast.setAttribute('role', 'alert');
+  toast.setAttribute('aria-live', 'assertive');
+
+  const icon = document.createElement('i');
+  icon.className = `fa-solid ${iconClass}`;
+  icon.setAttribute('aria-hidden', 'true');
+
+  toast.appendChild(icon);
+  toast.appendChild(document.createTextNode(` ${message}`));
   document.body.appendChild(toast);
 
   // Trigger show
