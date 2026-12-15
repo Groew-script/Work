@@ -520,9 +520,7 @@ function initHashNav() {
   if (hash) {
     const target = $(hash);
     if (target) {
-      setTimeout(() => {
-        window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
-      }, 100);
+      window.scrollTo({ top: target.offsetTop - 70, behavior: 'auto' });
     }
   }
 }
