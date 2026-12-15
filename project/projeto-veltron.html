@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Veltron — Assistente pessoal inteligente desenvolvido em Node.js com a API do Google Gemini por William Mateta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
+  <link rel="canonical" href="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
+  <meta property="og:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
+  <meta property="og:description" content="Assistente virtual simples e seguro, desenvolvido em Node.js e Express, integrado com a API do Google Gemini para conversação em tempo real." />
+  <meta property="og:image" content="https://work-portfolio-kappa-tawny.vercel.app/assets/img/veltron-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
+  <meta name="twitter:description" content="Assistente virtual simples e seguro, desenvolvido em Node.js e Express, integrado com a API do Google Gemini para conversação em tempo real." />
+  <title>Veltron · Assistente Pessoal Inteligente — William Mateta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../assets/vendor/fontawesome/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/project-detail.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23120e0b'/><path d='M30 35 L18 50 L30 65 M70 35 L82 50 L70 65 M56 30 L44 70' stroke='%238b5cf6' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <style>
+    .veltron-stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0d0d12;
+    }
+
+    .veltron-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .veltron-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .veltron-theme-indicator {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 15, 22, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #f4f4f8;
+    }
+
+    .veltron-theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      box-shadow: 0 0 8px #8b5cf6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar navbar-expand-lg scrolled" aria-label="Navegação principal">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="navbar-brand" href="../index.html#projects">
+      <span class="brand-dot" aria-hidden="true"></span>
+      WM<span class="accent">.</span>dev
+    </a>
+    <div class="d-flex align-items-center gap-3" id="navbarNav">
+      <a class="nav-link-custom active" href="../index.html#projects">Projetos</a>
+      <a class="nav-link-custom" href="../index.html#contact">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Botão Menu flutuante -->
+<button
+  id="floatingMenuBtn"
+  class="floating-menu-btn"
+  type="button"
+  aria-label="Alternar menu"
+  aria-expanded="false"
+>
+  <span class="floating-menu-icon" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </span>
+  <span class="floating-menu-label">Menu</span>
+</button>
+
+<!-- Painel do Menu -->
+<div id="menuPanel" class="menu-panel">
+  <div class="menu-panel-content">
+    <ul class="menu-panel-nav">
+      <li><a href="../index.html#projects" class="menu-link active">Projetos</a></li>
+      <li><a href="../index.html#contact" class="menu-link">Contacto</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="project-detail-hero">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+
+      <!-- Texto -->
+      <div class="col-lg-6">
+        <span class="project-hero-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          Assistente Pessoal IA · v2.0.0-beta
+        </span>
+        <h1 class="project-hero-title">Veltron</h1>
+        <p class="project-hero-desc">
+          Assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a API do Google Gemini para processamento de linguagem natural com respostas em tempo real.
+        </p>
+      </div>
+
+      <!-- Screenshot com animação de troca entre Tema Claro e Escuro -->
+      <div class="col-lg-6">
+        <div class="detail-browser-stage reveal-right">
+          <div class="detail-browser-frame">
+            <div class="detail-browser-bar" aria-hidden="true">
+              <div class="detail-browser-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="detail-browser-url">localhost:3000</span>
+            </div>
+            <div class="veltron-stage-viewport">
+              <img
+                src="../assets/img/veltron-light.png"
+                alt="Interface do Veltron em modo claro"
+                class="veltron-slide is-active"
+                data-theme-label="Tema Claro"
+                width="1024"
+                height="576"
+                loading="eager"
+              />
+              <img
+                src="../assets/img/veltron-dark.png"
+                alt="Interface do Veltron em modo escuro"
+                class="veltron-slide"
+                data-theme-label="Tema Escuro"
+                width="1024"
+                height="576"
+                loading="eager"
+              />
+              <div class="veltron-theme-indicator" aria-live="polite">
+                <span class="veltron-theme-dot" aria-hidden="true"></span>
+                <span id="veltronThemeLabel">Tema Claro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE O PROJETO -->
+<section class="detail-section alt-bg">
+  <div class="container position-relative">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-7">
+        <span class="detail-label">Visão Geral</span>
+        <h2 class="detail-heading">O que é o Veltron?</h2>
+        <p class="detail-text">
+          O <strong>Veltron</strong> é um assistente virtual simples, seguro e focado em produtividade, desenvolvido para oferecer conversação em tempo real com a <strong>API do Google Gemini</strong> mantendo a chave de API protegida exclusivamente no servidor.
+        </p>
+        <p class="detail-text">
+          Além do chat com streaming palavra a palavra e ditado por voz, o Veltron lê ficheiros individuais ou pastas inteiras de projeto como contexto para ajudar no desenvolvimento, e guarda conversas, lembretes, anotações e preferências localmente no navegador.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="feature-text">
+              <h4>Streaming &amp; Ditado por Voz</h4>
+              <p>Respostas em tempo real palavra a palavra, sugestões rápidas, feedback e reconhecimento de voz integrado.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="feature-text">
+              <h4>Leitura de Ficheiros e Pastas</h4>
+              <p>Seleciona ficheiros ou uma pasta inteira de código para enviar contexto direto ao assistente.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+            <div class="feature-text">
+              <h4>Produtividade 100% Local</h4>
+              <p>Histórico de conversas, lembretes, anotações, configurações e alternância entre tema claro e escuro no localStorage.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="feature-text">
+              <h4>Segurança no Servidor</h4>
+              <p>Chave GEMINI_API_KEY isolada no servidor (.env), rate limiting por IP e tratamento de erros de rede e API.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Metadados -->
+      <div class="col-lg-5">
+        <div class="meta-panel">
+          <div class="meta-panel-header">
+            <span class="meta-panel-title">
+              <i class="fa-solid fa-layer-group"></i> Ficha Técnica
+            </span>
+            <span class="meta-status-badge">
+              <span class="meta-status-dot" aria-hidden="true"></span>
+              Beta (v2.0.0)
+            </span>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-label">Repositório</div>
+            <div class="meta-value">
+              <a href="https://github.com/Groew-script/Veltron" target="_blank" rel="noopener noreferrer">
+                github.com/Groew-script/Veltron <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-label">Tipo de Projeto</div>
+            <div class="meta-value">Assistente Pessoal Inteligente (Node.js + Gemini API)</div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-label">Licença</div>
+            <div class="meta-value">MIT</div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-label">Tecnologias Utilizadas</div>
+            <div class="tech-pill-grid">
+              <span class="tech-pill js"><i class="fa-brands fa-node-js"></i> Node.js</span>
+              <span class="tech-pill js"><i class="fa-solid fa-server"></i> Express</span>
+              <span class="tech-pill js"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="tech-pill html"><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="tech-pill css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="tech-pill git"><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="detail-section">
+  <div class="container">
+    <div class="detail-cta-card text-center">
+      <span class="section-label">Código Aberto</span>
+      <h2 class="section-title mb-3">Explora o Repositório</h2>
+      <p class="section-subtitle mx-auto mb-4">
+        Todo o código fonte está disponível no GitHub. Vê a estrutura, os commits e o progresso do projeto.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="https://github.com/Groew-script/Veltron" target="_blank" rel="noopener noreferrer" class="btn-github">
+          <i class="fa-brands fa-github"></i> Abrir no GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  (function () {
+    const slides = document.querySelectorAll('.veltron-slide');
+    const label = document.getElementById('veltronThemeLabel');
+    if (slides.length < 2) return;
+
+    let current = 0;
+    setInterval(function () {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('is-active');
+      if (label) {
+        label.textContent = slides[current].getAttribute('data-theme-label') || '';
+      }
+    }, 3500);
+  })();
+</script>
+</body>
+</html>
