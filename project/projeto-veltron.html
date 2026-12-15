@@ -294,8 +294,20 @@
 </section>
 
 <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/menu-projeto.js"></script>
 <script>
+  // Scroll reveal para a página de detalhe
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal-right, .reveal').forEach(el => observer.observe(el));
+
+  // Animação de troca entre Tema Claro e Tema Escuro
   (function () {
     const slides = document.querySelectorAll('.veltron-slide');
     const label = document.getElementById('veltronThemeLabel');
