@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Veltron — Assistente pessoal inteligente desenvolvido em Node.js com a API do Google Gemini por William Mateta." />
+  <meta name="description" content="Veltron — Assistente pessoal inteligente com Modo Dual (Assistente/Operador), diagnóstico Windows e auditoria, desenvolvido em Node.js com a API do Google Gemini por William Mateta." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <link rel="canonical" href="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <meta property="og:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta property="og:description" content="Assistente virtual simples e seguro, desenvolvido em Node.js e Express, integrado com a API do Google Gemini para conversação em tempo real." />
+  <meta property="og:description" content="Assistente pessoal inteligente em Node.js e Express com a API do Google Gemini, Modo Dual (Assistente e Operador), streaming em tempo real, diagnóstico Windows e trilha de auditoria." />
   <meta property="og:image" content="https://work-portfolio-kappa-tawny.vercel.app/assets/img/veltron-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta name="twitter:description" content="Assistente virtual simples e seguro, desenvolvido em Node.js e Express, integrado com a API do Google Gemini para conversação em tempo real." />
+  <meta name="twitter:description" content="Assistente pessoal inteligente em Node.js e Express com a API do Google Gemini, Modo Dual (Assistente e Operador), streaming em tempo real, diagnóstico Windows e trilha de auditoria." />
   <title>Veltron · Assistente Pessoal Inteligente — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -132,7 +132,7 @@
         </span>
         <h1 class="project-hero-title">Veltron</h1>
         <p class="project-hero-desc">
-          Assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a API do Google Gemini para processamento de linguagem natural com respostas em tempo real.
+          Assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a API do Google Gemini para processamento de linguagem natural, Modo Dual (Assistente e Operador), diagnóstico Windows e respostas em tempo real.
         </p>
       </div>
 
@@ -187,39 +187,53 @@
         <span class="detail-label">Visão Geral</span>
         <h2 class="detail-heading">O que é o Veltron?</h2>
         <p class="detail-text">
-          O <strong>Veltron</strong> é um assistente virtual simples, seguro e focado em produtividade, desenvolvido para oferecer conversação em tempo real com a <strong>API do Google Gemini</strong> mantendo a chave de API protegida exclusivamente no servidor.
+          O <strong>Veltron</strong> é um assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a <strong>API do Google Gemini</strong> para oferecer conversação em tempo real mantendo a chave de API protegida exclusivamente no servidor.
         </p>
         <p class="detail-text">
-          Além do chat com streaming palavra a palavra e ditado por voz, o Veltron lê ficheiros individuais ou pastas inteiras de projeto como contexto para ajudar no desenvolvimento, e guarda conversas, lembretes, anotações e preferências localmente no navegador.
+          Com <strong>Modo Dual (Assistente / Operador)</strong>, alterna entre conversa, programação e leitura de ficheiros/pastas de projeto ou análise técnica, OSINT, auditoria e diagnóstico Windows via scripts PowerShell com simulação obrigatória (<code>-DryRun</code>). Conta ainda com executor seguro, trilha de auditoria (<code>logs/audit.jsonl</code>), ditado por voz e produtividade 100% local no navegador.
         </p>
 
         <div class="features-grid">
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
             <div class="feature-text">
-              <h4>Streaming &amp; Ditado por Voz</h4>
-              <p>Respostas em tempo real palavra a palavra, sugestões rápidas, feedback e reconhecimento de voz integrado.</p>
+              <h4>Streaming, Cards &amp; Voz</h4>
+              <p>Respostas palavra a palavra com cards de execução e achado, sugestões rápidas, avaliação e ditado por voz.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+            <div class="feature-text">
+              <h4>Modo Dual (Assistente / Operador)</h4>
+              <p>Alternância explícita entre Modo Assistente (código e conversa) e Modo Operador (análise técnica, OSINT e auditoria).</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-brands fa-windows"></i></div>
+            <div class="feature-text">
+              <h4>Diagnóstico &amp; Limpeza Windows</h4>
+              <p>Scripts PowerShell fixos em JSON para diagnóstico somente leitura e limpeza segura com <code>-DryRun</code> e confirmação na interface.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="feature-text">
+              <h4>Executor Seguro &amp; Auditoria</h4>
+              <p>Allowlist estrita de binários, proteção SSRF, evidências com hash SHA-256, rate limiting e painel de auditoria.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-folder-open"></i></div>
             <div class="feature-text">
               <h4>Leitura de Ficheiros e Pastas</h4>
-              <p>Seleciona ficheiros ou uma pasta inteira de código para enviar contexto direto ao assistente.</p>
+              <p>Seleciona ficheiros individuais ou uma pasta inteira de projeto como contexto direto, ignorando <code>node_modules/</code> e <code>.git/</code>.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
             <div class="feature-text">
               <h4>Produtividade 100% Local</h4>
-              <p>Histórico de conversas, lembretes, anotações, configurações e alternância entre tema claro e escuro no localStorage.</p>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div class="feature-text">
-              <h4>Segurança no Servidor</h4>
-              <p>Chave GEMINI_API_KEY isolada no servidor (.env), rate limiting por IP e tratamento de erros de rede e API.</p>
+              <p>Conversas, lembretes, anotações, configurações, diálogos integrados e tema claro/escuro com acento âmbar no <code>localStorage</code>.</p>
             </div>
           </div>
         </div>
@@ -249,7 +263,7 @@
 
           <div class="meta-row">
             <div class="meta-label">Tipo de Projeto</div>
-            <div class="meta-value">Assistente Pessoal Inteligente (Node.js + Gemini API)</div>
+            <div class="meta-value">Assistente Pessoal IA · Modo Dual (Node.js + Gemini API)</div>
           </div>
 
           <div class="meta-row">
@@ -266,6 +280,7 @@
               <span class="tech-pill html"><i class="fa-brands fa-html5"></i> HTML5</span>
               <span class="tech-pill css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
               <span class="tech-pill git"><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini API</span>
+              <span class="tech-pill js"><i class="fa-solid fa-terminal"></i> PowerShell</span>
             </div>
           </div>
         </div>
