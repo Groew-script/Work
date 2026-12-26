@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Veltron — Assistente pessoal inteligente com Modo Dual (Assistente/Operador), diagnóstico Windows e auditoria, desenvolvido em Node.js com a API do Google Gemini por William Mateta." />
+  <meta name="description" content="Veltron — Assistente de segurança, engenharia e estudo estilo bancada de trabalho, com versão Desktop (Electron) e Web local de estudo, integrado à API do Google Gemini." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <link rel="canonical" href="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <meta property="og:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta property="og:description" content="Assistente pessoal inteligente em Node.js e Express com a API do Google Gemini, Modo Dual (Assistente e Operador), streaming em tempo real, diagnóstico Windows e trilha de auditoria." />
+  <meta property="og:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Assistente, Operador e Perícia Windows, cofre safeStorage e voz offline." />
   <meta property="og:image" content="https://work-portfolio-kappa-tawny.vercel.app/assets/img/veltron-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta name="twitter:description" content="Assistente pessoal inteligente em Node.js e Express com a API do Google Gemini, Modo Dual (Assistente e Operador), streaming em tempo real, diagnóstico Windows e trilha de auditoria." />
+  <meta name="twitter:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Assistente, Operador e Perícia Windows, cofre safeStorage e voz offline." />
   <title>Veltron · Assistente Pessoal Inteligente — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -132,7 +132,7 @@
         </span>
         <h1 class="project-hero-title">Veltron</h1>
         <p class="project-hero-desc">
-          Assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a API do Google Gemini para processamento de linguagem natural, Modo Dual (Assistente e Operador), diagnóstico Windows e respostas em tempo real.
+          Assistente de segurança, engenharia e estudo estilo bancada de trabalho, com versão Desktop (Electron) e versão Web local de estudo. Construído em Node.js, Express e HTML/CSS/JS puro, integrado com a API do Google Gemini.
         </p>
       </div>
 
@@ -187,53 +187,53 @@
         <span class="detail-label">Visão Geral</span>
         <h2 class="detail-heading">O que é o Veltron?</h2>
         <p class="detail-text">
-          O <strong>Veltron</strong> é um assistente pessoal inteligente construído em JavaScript (Node.js + Express no backend e HTML/CSS/JS puro no frontend), integrado com a <strong>API do Google Gemini</strong> para oferecer conversação em tempo real mantendo a chave de API protegida exclusivamente no servidor.
+          O <strong>Veltron</strong> é um assistente de segurança, engenharia e estudo estilo bancada de trabalho, disponível em duas versões: <strong>Desktop (Electron)</strong> — com instalador Windows (<code>Veltron Setup.exe</code>), atalho global <code>Alt+Space</code> e bandeja do sistema — e <strong>Web local de estudo</strong>.
         </p>
         <p class="detail-text">
-          Com <strong>Modo Dual (Assistente / Operador)</strong>, alterna entre conversa, programação e leitura de ficheiros/pastas de projeto ou análise técnica, OSINT, auditoria e diagnóstico Windows via scripts PowerShell com simulação obrigatória (<code>-DryRun</code>). Conta ainda com executor seguro, trilha de auditoria (<code>logs/audit.jsonl</code>), ditado por voz e produtividade 100% local no navegador.
+          No Desktop, disponibiliza os modos <strong>Assistente</strong>, <strong>Operador</strong> (investigação em fases, escopo selado no servidor, evidências com hash SHA-256 e exportação de relatório em <code>.md</code>) e <strong>Perícia / Sistema Windows</strong> (scripts PowerShell fixos com <code>-DryRun</code> obrigatório). Conta ainda com cofre local para a chave API via <code>safeStorage</code> (DPAPI) e suporte a voz 100% offline.
         </p>
 
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-desktop"></i></div>
             <div class="feature-text">
-              <h4>Streaming, Cards &amp; Voz</h4>
-              <p>Respostas palavra a palavra com cards de execução e achado, sugestões rápidas, avaliação e ditado por voz.</p>
+              <h4>Desktop (Electron) &amp; Web (Estudo)</h4>
+              <p>Separação de capacidades: versão Web restrita à pasta <code>estudo/</code> e versão Desktop completa com atalho <code>Alt+Space</code> e tray.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
             <div class="feature-text">
-              <h4>Modo Dual (Assistente / Operador)</h4>
-              <p>Alternância explícita entre Modo Assistente (código e conversa) e Modo Operador (análise técnica, OSINT e auditoria).</p>
+              <h4>Modos Assistente &amp; Operador</h4>
+              <p>Conversa e leitura segura no Assistente; investigação em fases no Operador com escopo selado, evidências SHA-256 e exportação <code>.md</code>.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-brands fa-windows"></i></div>
             <div class="feature-text">
-              <h4>Diagnóstico &amp; Limpeza Windows</h4>
-              <p>Scripts PowerShell fixos em JSON para diagnóstico somente leitura e limpeza segura com <code>-DryRun</code> e confirmação na interface.</p>
+              <h4>Perícia &amp; Limpeza Windows</h4>
+              <p>Scripts PowerShell fixos em JSON (<code>disco</code>, <code>processos</code>, <code>arranque</code>, <code>servicos</code>) e limpeza com <code>-DryRun</code> obrigatório.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="feature-text">
-              <h4>Executor Seguro &amp; Auditoria</h4>
-              <p>Allowlist estrita de binários, proteção SSRF, evidências com hash SHA-256, rate limiting e painel de auditoria.</p>
+              <h4>Cofre safeStorage &amp; Segurança</h4>
+              <p>Chave <code>GEMINI_API_KEY</code> cifrada via DPAPI no Desktop (<code>userData/chave.bin</code>), allowlist de binários, proteção SSRF e auditoria.</p>
             </div>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-microphone"></i></div>
             <div class="feature-text">
-              <h4>Leitura de Ficheiros e Pastas</h4>
-              <p>Seleciona ficheiros individuais ou uma pasta inteira de projeto como contexto direto, ignorando <code>node_modules/</code> e <code>.git/</code>.</p>
+              <h4>Voz 100% Offline (Desktop)</h4>
+              <p>Wake word (Porcupine), transcrição local (<code>whisper.cpp</code>) e fala com barge-in (<code>Piper</code> + <code>AbortSignal</code>), sem nuvem.</p>
             </div>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+            <div class="feature-icon"><i class="fa-solid fa-box-open"></i></div>
             <div class="feature-text">
-              <h4>Produtividade 100% Local</h4>
-              <p>Conversas, lembretes, anotações, configurações, diálogos integrados e tema claro/escuro com acento âmbar no <code>localStorage</code>.</p>
+              <h4>Build &amp; Testes Automatizados</h4>
+              <p>Empacotamento Windows (<code>NSIS</code> e portable via <code>electron-builder</code>), verificação de sintaxe e suíte com <code>node --test</code>.</p>
             </div>
           </div>
         </div>
@@ -263,7 +263,7 @@
 
           <div class="meta-row">
             <div class="meta-label">Tipo de Projeto</div>
-            <div class="meta-value">Assistente Pessoal IA · Modo Dual (Node.js + Gemini API)</div>
+            <div class="meta-value">Assistente IA Desktop (Electron) &amp; Web (Node.js + Gemini API)</div>
           </div>
 
           <div class="meta-row">
@@ -276,6 +276,7 @@
             <div class="tech-pill-grid">
               <span class="tech-pill js"><i class="fa-brands fa-node-js"></i> Node.js</span>
               <span class="tech-pill js"><i class="fa-solid fa-server"></i> Express</span>
+              <span class="tech-pill js"><i class="fa-solid fa-desktop"></i> Electron</span>
               <span class="tech-pill js"><i class="fa-brands fa-js"></i> JavaScript</span>
               <span class="tech-pill html"><i class="fa-brands fa-html5"></i> HTML5</span>
               <span class="tech-pill css"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
