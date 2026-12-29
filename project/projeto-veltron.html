@@ -8,11 +8,11 @@
   <meta property="og:url" content="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <link rel="canonical" href="https://work-portfolio-kappa-tawny.vercel.app/project/projeto-veltron.html" />
   <meta property="og:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta property="og:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Assistente, Operador e Perícia Windows, cofre safeStorage e voz offline." />
+  <meta property="og:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Conversa e Operador (com Perícia), integração com Projetos, atualizações via electron-updater e cofre safeStorage." />
   <meta property="og:image" content="https://work-portfolio-kappa-tawny.vercel.app/assets/img/veltron-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Veltron · Assistente Pessoal Inteligente — William Mateta" />
-  <meta name="twitter:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Assistente, Operador e Perícia Windows, cofre safeStorage e voz offline." />
+  <meta name="twitter:description" content="Assistente de segurança, engenharia e estudo com versão Desktop (Electron) e Web local de estudo, modos Conversa e Operador (com Perícia), integração com Projetos, atualizações via electron-updater e cofre safeStorage." />
   <title>Veltron · Assistente Pessoal Inteligente — William Mateta</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -128,7 +128,7 @@
       <div class="col-lg-6">
         <span class="project-hero-pill">
           <span class="pill-dot" aria-hidden="true"></span>
-          Assistente Pessoal IA · v2.0.0-beta
+          Assistente Pessoal IA · v2.2.0
         </span>
         <h1 class="project-hero-title">Veltron</h1>
         <p class="project-hero-desc">
@@ -187,10 +187,10 @@
         <span class="detail-label">Visão Geral</span>
         <h2 class="detail-heading">O que é o Veltron?</h2>
         <p class="detail-text">
-          O <strong>Veltron</strong> é um assistente de segurança, engenharia e estudo estilo bancada de trabalho, disponível em duas versões: <strong>Desktop (Electron)</strong> — com instalador Windows (<code>Veltron Setup.exe</code>), atalho global <code>Alt+Space</code> e bandeja do sistema — e <strong>Web local de estudo</strong>.
+          O <strong>Veltron</strong> é um assistente de segurança, engenharia e estudo estilo bancada de trabalho, disponível em duas versões: <strong>Desktop (Electron)</strong> — com instalador Windows (<code>Veltron Setup 2.2.0.exe</code> / portable), atalho global <code>Alt+Space</code>, bandeja do sistema e atualizações automáticas via <code>electron-updater</code> — e <strong>Web local de estudo</strong>.
         </p>
         <p class="detail-text">
-          No Desktop, disponibiliza os modos <strong>Assistente</strong>, <strong>Operador</strong> (investigação em fases, escopo selado no servidor, evidências com hash SHA-256 e exportação de relatório em <code>.md</code>) e <strong>Perícia / Sistema Windows</strong> (scripts PowerShell fixos com <code>-DryRun</code> obrigatório). Conta ainda com cofre local para a chave API via <code>safeStorage</code> (DPAPI) e suporte a voz 100% offline.
+          No Desktop, unifica os modos <strong>Conversa / Assistente</strong> e <strong>Operador (com Perícia)</strong>: ao ativar o modo Operador, liga automaticamente investigação em fases, escopo selado no servidor, allowlist de binários, proteção SSRF, evidências com hash SHA-256 (exportáveis em <code>.md</code>) e <strong>Perícia / Sistema Windows</strong> (scripts PowerShell com <code>-DryRun</code> obrigatório e confirmação explícita). Permite ainda criar ou importar pastas na secção <strong>Projetos</strong> para leitura automática de código pelas ferramentas, além de cofre local via <code>safeStorage</code> (DPAPI) e barra de contexto em tempo real.
         </p>
 
         <div class="features-grid">
@@ -198,42 +198,42 @@
             <div class="feature-icon"><i class="fa-solid fa-desktop"></i></div>
             <div class="feature-text">
               <h4>Desktop (Electron) &amp; Web (Estudo)</h4>
-              <p>Separação de capacidades: versão Web restrita à pasta <code>estudo/</code> e versão Desktop completa com atalho <code>Alt+Space</code> e tray.</p>
+              <p>Separação de capacidades: Web restrita à pasta <code>estudo/</code> e Desktop completo com atalho <code>Alt+Space</code>, tray e atualizações via <code>electron-updater</code>.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
             <div class="feature-text">
-              <h4>Modos Assistente &amp; Operador</h4>
-              <p>Conversa e leitura segura no Assistente; investigação em fases no Operador com escopo selado, evidências SHA-256 e exportação <code>.md</code>.</p>
+              <h4>Conversa &amp; Operador (com Perícia)</h4>
+              <p>Conversa com memória local e leitura segura; no Operador, investigação em fases, escopo selado, evidências SHA-256, exportação <code>.md</code> e barra de contexto em tempo real.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div class="feature-text">
+              <h4>Integração com Projetos</h4>
+              <p>Criação e importação de pastas locais no Desktop, ligadas automaticamente em modo somente leitura a <code>listar_ficheiros</code> e <code>ler_ficheiro</code>.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-brands fa-windows"></i></div>
             <div class="feature-text">
-              <h4>Perícia &amp; Limpeza Windows</h4>
-              <p>Scripts PowerShell fixos em JSON (<code>disco</code>, <code>processos</code>, <code>arranque</code>, <code>servicos</code>) e limpeza com <code>-DryRun</code> obrigatório.</p>
+              <h4>Perícia &amp; Sistema Windows</h4>
+              <p>Scripts PowerShell fixos em <code>scripts/sistema/</code> para diagnóstico e limpeza com <code>-DryRun</code> obrigatório e confirmação explícita (desativável nas Configurações).</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="feature-text">
               <h4>Cofre safeStorage &amp; Segurança</h4>
-              <p>Chave <code>GEMINI_API_KEY</code> cifrada via DPAPI no Desktop (<code>userData/chave.bin</code>), allowlist de binários, proteção SSRF e auditoria.</p>
+              <p>Ecrã guiado na primeira execução com <code>GEMINI_API_KEY</code> cifrada via DPAPI (<code>userData/chave.bin</code>), allowlist via <code>execFile</code> e proteção SSRF.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fa-solid fa-microphone"></i></div>
             <div class="feature-text">
-              <h4>Voz 100% Offline (Desktop)</h4>
-              <p>Wake word (Porcupine), transcrição local (<code>whisper.cpp</code>) e fala com barge-in (<code>Piper</code> + <code>AbortSignal</code>), sem nuvem.</p>
-            </div>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-box-open"></i></div>
-            <div class="feature-text">
-              <h4>Build &amp; Testes Automatizados</h4>
-              <p>Empacotamento Windows (<code>NSIS</code> e portable via <code>electron-builder</code>), verificação de sintaxe e suíte com <code>node --test</code>.</p>
+              <h4>Módulo Base de Voz Offline &amp; Build</h4>
+              <p>Base em <code>src/voz.js</code> para Porcupine, <code>whisper.cpp</code> e Piper com barge-in (ainda não ligada à UI), além de build NSIS/portable e testes com <code>node --test</code>.</p>
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@
             </span>
             <span class="meta-status-badge">
               <span class="meta-status-dot" aria-hidden="true"></span>
-              Beta (v2.0.0)
+              v2.2.0
             </span>
           </div>
 
